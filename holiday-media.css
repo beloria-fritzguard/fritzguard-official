@@ -1,0 +1,90 @@
+/* Only the approved seasonal state changes the original homepage presentation. */
+.holiday-hero,
+.holiday-hero[hidden] {
+  display: none !important;
+}
+
+.section_hero.has-holiday-video {
+  position: relative;
+  top: auto;
+  min-height: auto;
+  transform: none !important;
+}
+
+.section_hero.has-holiday-video > .hero_background-video,
+.section_hero.has-holiday-video > .scroll-overlay.is-home-hero {
+  display: none !important;
+}
+
+.section_hero.has-holiday-video > .padding-global.padding-section-medium {
+  box-sizing: border-box;
+  padding: 7rem clamp(.875rem, 3vw, 3rem) 2.5rem;
+}
+
+.section_hero.has-holiday-video .hero_wrapper.is-home {
+  padding-bottom: 0;
+  gap: 1rem;
+}
+
+.section_hero.has-holiday-video .hero_wrapper.is-home > .grid-global {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.section_hero.has-holiday-video .hero_headline-wrapper {
+  /* The original Webflow node has a ten-column ID rule. Avoid implicit columns. */
+  grid-area: auto !important;
+  grid-column: 1 / -1 !important;
+  margin: 0 auto;
+  row-gap: .35em;
+}
+
+.section_hero.has-holiday-video .hero_headline-wrapper > .heading-xxxlarge {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+}
+
+.section_hero.has-holiday-video .hero_established {
+  font-size: .75rem !important;
+  margin-top: .35rem;
+}
+
+.section_hero.has-holiday-video .reservation-intro {
+  margin-top: .25rem;
+}
+
+.section_hero.has-holiday-video .holiday-hero:not([hidden]) {
+  display: block !important;
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 60rem;
+  min-width: 0;
+  margin: .25rem auto 0;
+}
+
+.section_hero.has-holiday-video .holiday-hero video {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+  border: 1px solid rgba(252, 221, 148, .28);
+  border-radius: .75rem;
+}
+
+.section_hero.has-holiday-video .holiday-hero video:focus-visible {
+  outline: 3px solid #fcdd94;
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .section_hero.has-holiday-video > .padding-global.padding-section-medium {
+    padding-top: 6.5rem;
+    padding-bottom: 2rem;
+  }
+}

@@ -356,8 +356,16 @@ class TranslationManager {
             this.currentLanguage = language;
             localStorage.setItem('fritzguard_language', language);
             console.log('Translation: Language changed to:', language);
-            // Rebuild the page from unsplit translated text, retaining the same URL.
-            window.location.reload();
+            // Update controls and translations in place without resetting an active booking.
+            updateActiveLangButton();
+            updateGoogleMapsLinks();
+            const floatingSelector = document.getElementById('floating-language');
+            if (floatingSelector) {
+                floatingSelector.value = language;
+                const labels = { en: 'Language', fr: 'Langue', nl: 'Taal' };
+                floatingSelector.setAttribute('aria-label', labels[language]);
+            }
+            this.updatePageTranslations();
             return true;
         }
         console.warn('Translation: Language not supported:', language);
@@ -498,7 +506,7 @@ if (document.readyState === 'loading') {
  * Connects the existing language switcher buttons to the translation system
  */
 function setupLanguageSwitcher() {
-    // Both controls use the same dictionary, saved locale and reload lifecycle.
+    // Both controls use the same dictionary, saved locale and in-place updates.
     const floatingSelector = document.getElementById('floating-language');
     if (floatingSelector) {
         floatingSelector.value = window.i18n.getLanguage();

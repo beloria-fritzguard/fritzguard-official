@@ -1,12 +1,18 @@
 (function () {
   'use strict';
+  if (window.__fritzguardAnalyticsInstalled) return;
+  window.__fritzguardAnalyticsInstalled = true;
+
   var id = 'G-EPY8RTQP0M';
+  var scriptId = 'fritzguard-google-analytics';
   var configured = false;
-  var loaded = false;
+  var loaderState = 'idle';
+  var loaderAttempts = 0;
+  var completedBookings = new Set();
   var layer = window.dataLayer = window.dataLayer || [];
   function queue() { layer.push(arguments); }
   function permitted() {
-    return !!(window.Cookiebot && window.Cookiebot.consent && window.Cookiebot.consent.statistics);
+    return !!(window.Cookiebot && window.Cookiebot.consent && window.Cookiebot.consent.statistics === true);
   }
   function pageLocation() {
     var url = new URL(window.location.href);
@@ -21,10 +27,36 @@
     try { var url = new URL(document.referrer); return url.origin + url.pathname; }
     catch (e) { return ''; }
   }
+  function loadAnalytics() {
+    if (!permitted() || loaderState === 'loading' || loaderState === 'ready' || loaderAttempts >= 2) return;
+    // Keep an existing loader rather than inject another copy of the Google tag.
+    if (document.getElementById(scriptId)) {
+      loaderState = 'loading';
+      return;
+    }
+    var script = document.createElement('script');
+    script.async = true;
+    script.id = scriptId;
+    script.setAttribute('data-cookieconsent', 'statistics');
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    loaderAttempts += 1;
+    loaderState = 'loading';
+    script.onload = function () { loaderState = 'ready'; };
+    script.onerror = function () {
+      loaderState = 'failed';
+      if (script.parentNode) script.parentNode.removeChild(script);
+      // Retry only on a later consented event, never from this error handler.
+    };
+    try { document.head.appendChild(script); }
+    catch (e) { script.onerror(); }
+  }
   function syncConsent() {
     var allowed = permitted();
     window['ga-disable-' + id] = !allowed;
-    if (!allowed) return;
+    if (!allowed) {
+      completedBookings.clear();
+      return;
+    }
     if (!configured) {
       configured = true;
       queue('js', new Date());
@@ -36,20 +68,12 @@
         page_referrer: referrer()
       });
     }
-    if (!loaded) {
-      loaded = true;
-      var script = document.createElement('script');
-      script.async = true;
-      script.id = 'fritzguard-google-analytics';
-      script.setAttribute('data-cookieconsent', 'statistics');
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-      document.head.appendChild(script);
-    }
+    loadAnalytics();
   }
   function track(name, provider) {
-    if (!permitted()) return;
+    if (!permitted()) return false;
     syncConsent();
-    // Send only fixed non-personal parameters to the property owned by Beloria.
+    // Only fixed parameters are sent; SDK booking and guest details stay local.
     queue('event', name, {
       send_to: id,
       restaurant_id: '381641',
@@ -57,19 +81,39 @@
       page_location: pageLocation(),
       page_referrer: referrer()
     });
+    return true;
+  }
+  function bookingKey(event) {
+    var value = event && event.detail && event.detail.bookingId;
+    if (typeof value === 'number') {
+      return Number.isSafeInteger(value) && value > 0 ? String(value) : null;
+    }
+    if (typeof value !== 'string') return null;
+    value = value.trim();
+    // Accept a bounded opaque identifier, never coerce objects or guest details.
+    return /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(value) && value !== '0' ? value : null;
   }
   ['CookiebotOnConsentReady', 'CookiebotOnAccept', 'CookiebotOnDecline'].forEach(function (name) {
     window.addEventListener(name, syncConsent);
   });
   window.addEventListener('zc-widget-opened', function () { track('reservation_widget_open', 'zenchef'); });
   window.addEventListener('zc-widget-calendar-opened', function () { track('reservation_calendar_open', 'zenchef'); });
-  window.addEventListener('zc-widget-booking-completed', function () {
-    // Only the SDK's completed-booking callback counts as a confirmed reservation.
-    // Do not forward event.detail: it may contain customer or booking information.
-    track('reservation_confirmed', 'zenchef');
+  window.addEventListener('zc-widget-booking-completed', function (event) {
+    if (!permitted()) return;
+    // Zenchef documents bookingId on this callback. It is never sent or persisted.
+    var key = bookingKey(event);
+    if (key !== null && completedBookings.has(key)) return;
+    if (track('reservation_confirmed', 'zenchef') && key !== null) completedBookings.add(key);
+  });
+  window.addEventListener('fritzguard-reservation-click', function (event) {
+    var provider = event && event.detail && event.detail.provider;
+    if (provider === 'zenchef' || provider === 'google_reserve') track('reservation_click', provider);
   });
   document.addEventListener('click', function (event) {
-    var link = event.target && event.target.closest && event.target.closest('a[href]');
+    // The booking router already reports successful on-site SDK openings.
+    if (event.defaultPrevented) return;
+    var target = event.target;
+    var link = target && typeof target.closest === 'function' && target.closest('a[href]');
     if (!link) return;
     var url;
     try { url = new URL(link.href, window.location.href); } catch (e) { return; }

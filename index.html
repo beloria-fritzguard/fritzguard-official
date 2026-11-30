@@ -54,9 +54,10 @@
   <meta content="width=device-width, initial-scale=1" name="viewport" />
   <link href="style.css" rel="stylesheet" type="text/css" />
   <link rel="stylesheet" href="booking-improvements.css">
+  <link rel="stylesheet" href="holiday-media.css?v=da7886dd4f33">
   <link rel="preload" as="image" href="images/optimized/table-burgers-fries-roses-960.webp">
   <link rel="icon" href="favicon.ico" sizes="any">
-  <script src="translations.js" type="text/javascript"></script>
+  <script src="translations.js?v=b0d8e0765fe2" type="text/javascript"></script>
   <script src="https://use.typekit.net/zgp3gjs.js" type="text/javascript"></script>
   <script type="text/javascript">
     try {
@@ -349,7 +350,8 @@
   ]
 }
 </script>
-  <script src="fritzguard-analytics.js" data-cookieconsent="ignore" defer></script>
+  <script src="fritzguard-booking.js?v=801d98bfed79" data-cookieconsent="ignore" defer></script>
+  <script src="fritzguard-analytics.js?v=1c8e9f6a8fe8" data-cookieconsent="ignore" defer></script>
 </head>
 
 <body data-theme-nav="light" data-bg-nav="light" class="body-dark">
@@ -707,6 +709,15 @@
                       <a class="reservation-link" href="https://www.google.com/maps/reserve/v/dine/c/KUP-glquwqE" data-google-maps-reserve data-i18n="nav.order">Book a Table</a>
                       <a class="reservation-link reservation-link--secondary" href="menu.html" data-i18n="booking.menu">View the menu</a>
                     </div>
+                  </div>
+
+                  <!-- Approved seasonal film; original hero elements remain available for automatic restoration. -->
+                  <div id="holidayHero" class="holiday-hero" hidden>
+                    <video id="holidayHeroVideo" controls playsinline preload="none" width="1280" height="720"
+                      data-holiday-src="./videos/fritzguard-fetes-2026-720p.mp4"
+                      data-holiday-poster="images/fritzguard-fetes-2026-poster.jpg" aria-label="Fritzguard film">
+                      <span data-i18n="video.noSupport">Fritzguard Brussels: loaded fries, burgers and Belgian beers near the Bourse.</span>
+                    </video>
                   </div>
 
 
@@ -1077,21 +1088,9 @@
     <div
       class="zc-widget-config"
       data-restaurant="381641"
-      data-open="2000"></div>
+      data-open="false"></div>
   </div>
 
-  <script data-cookieconsent="ignore">
-    (function (d, s, id) {
-      const el = d.getElementsByTagName(s)[0];
-      if (d.getElementById(id) || el.parentNode == null) { return; }
-      var js = d.createElement(s);
-      js.id = id;
-      js.setAttribute('data-cookieconsent', 'ignore');
-      js.async = true;
-      js.src = 'https://sdk.zenchef.com/v1/sdk.min.js';
-      el.parentNode.insertBefore(js, el);
-    })(document, 'script', 'zenchef-sdk');
-  </script>
   </main>
   <div class="footer">
     <footer class="footer-main">
@@ -2223,7 +2222,7 @@
       <option value="fr" lang="fr">FR</option>
     </select>
   </div>
-<script src="hero-media.js" defer></script>
+<script src="hero-media.js?v=f05087b19e1f" defer></script>
 </body>
 
 </html>
