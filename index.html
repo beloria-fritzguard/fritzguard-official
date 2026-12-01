@@ -55,6 +55,7 @@
   <link href="style.css" rel="stylesheet" type="text/css" />
   <link rel="stylesheet" href="booking-improvements.css">
   <link rel="stylesheet" href="holiday-media.css?v=da7886dd4f33">
+  <link rel="stylesheet" href="festive-preview.css?v=8d99fabf076c">
   <link rel="preload" as="image" href="images/optimized/table-burgers-fries-roses-960.webp">
   <link rel="icon" href="favicon.ico" sizes="any">
   <script src="translations.js?v=b0d8e0765fe2" type="text/javascript"></script>
@@ -704,6 +705,11 @@
                   </h1>
 
                   <div class="reservation-intro">
+                    <!-- Festive preview intro: visible only while the existing holiday state is active. -->
+                    <div class="festive-preview festive-intro">
+                      <p class="festive-badge" data-festive-text="badge">Heated terrace</p>
+                      <p class="festive-hook" data-festive-text="hook">A delicious break for the festive season.</p>
+                    </div>
                     <p data-i18n="booking.intro">Loaded fries, burgers &amp; Belgian beers — near the Bourse, Brussels.</p>
                     <div class="reservation-actions">
                       <a class="reservation-link" href="https://www.google.com/maps/reserve/v/dine/c/KUP-glquwqE" data-google-maps-reserve data-i18n="nav.order">Book a Table</a>
@@ -720,6 +726,17 @@
                     </video>
                   </div>
 
+                  <!-- Festive preview terrace: existing authentic photo and unchanged reservation destination. -->
+                  <aside class="festive-preview festive-terrace" aria-label="Heated terrace" data-festive-label="badge">
+                    <img class="festive-terrace__image" src="./images/optimized/restaurant-night-02-1440.webp"
+                      width="1440" height="1440" loading="lazy" decoding="async"
+                      alt="Fritzguard’s illuminated façade with guests on the terrace" data-festive-alt="terraceAlt">
+                    <div class="festive-terrace__copy">
+                      <p class="festive-terrace__title" data-festive-text="terraceTitle">Warmth in the heart of Brussels</p>
+                      <p class="festive-terrace__body" data-festive-text="terraceBody">Fries, burgers and Belgian beers, near the Bourse and Grand-Place.</p>
+                      <a class="reservation-link" href="https://www.google.com/maps/reserve/v/dine/c/KUP-glquwqE" data-google-maps-reserve data-i18n="nav.order">Book a Table</a>
+                    </div>
+                  </aside>
 
                 </div>
               </div>
@@ -2223,6 +2240,7 @@
     </select>
   </div>
 <script src="hero-media.js?v=f05087b19e1f" defer></script>
+<script src="festive-preview.js?v=e5ec0c38adc0" defer></script>
 </body>
 
 </html>
