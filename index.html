@@ -56,9 +56,10 @@
   <link rel="stylesheet" href="booking-improvements.css">
   <link rel="stylesheet" href="holiday-media.css?v=da7886dd4f33">
   <link rel="stylesheet" href="festive-preview.css?v=8d99fabf076c">
+  <link rel="stylesheet" href="visit-preview.css?v=46e852638585">
   <link rel="preload" as="image" href="images/optimized/table-burgers-fries-roses-960.webp">
   <link rel="icon" href="favicon.ico" sizes="any">
-  <script src="translations.js?v=b0d8e0765fe2" type="text/javascript"></script>
+  <script src="translations.js?v=55ad1ca608fb" type="text/javascript"></script>
   <script src="https://use.typekit.net/zgp3gjs.js" type="text/javascript"></script>
   <script type="text/javascript">
     try {
@@ -523,6 +524,7 @@
             </div>
           </a>
           <div class="nav_right">
+            <a class="visit-nav-link" href="#location" data-visit-text="findUs">Find us</a>
             <a href="menu.html" class="nav_menu-shortcut" data-i18n="nav.menu">Menu</a>
             <div class="button_wrapper">
               <div class="hide-mobile-landscape">
@@ -531,6 +533,7 @@
                   href="https://www.google.com/maps/reserve/v/dine/c/KUP-glquwqE"
                   class="button-dark_wrapper w-variant-cdc199fa-c6fa-81a9-9d6a-faca36e56f68 w-inline-block"
                   data-google-maps-reserve>
+                  <span class="visit-mobile-booking-label" data-visit-text="reserveShort">Book a table</span>
                   <div class="button_text-wrapper">
                     <div data-i18n="nav.order" class="button_text w-variant-cdc199fa-c6fa-81a9-9d6a-faca36e56f68">
                       Book a Table
@@ -710,7 +713,11 @@
                       <p class="festive-badge" data-festive-text="badge">Heated terrace</p>
                       <p class="festive-hook" data-festive-text="hook">A delicious break for the festive season.</p>
                     </div>
-                    <p data-i18n="booking.intro">Loaded fries, burgers &amp; Belgian beers — near the Bourse, Brussels.</p>
+                    <p data-i18n="booking.intro">Loaded fries, burgers and Belgian beers near the Bourse in Brussels.</p>
+                    <a class="visit-hero-address" href="#location">
+                      <span class="visit-hero-address__nearby" data-visit-text="nearby">Near the Bourse &amp; Grand-Place</span>
+                      <span>Rue Jules Van Praet 7, <span data-visit-text="city">1000 Brussels</span> <span aria-hidden="true">↗</span></span>
+                    </a>
                     <div class="reservation-actions">
                       <a class="reservation-link" href="https://www.google.com/maps/reserve/v/dine/c/KUP-glquwqE" data-google-maps-reserve data-i18n="nav.order">Book a Table</a>
                       <a class="reservation-link reservation-link--secondary" href="menu.html" data-i18n="booking.menu">View the menu</a>
@@ -927,6 +934,46 @@
             </div>
           </div>
         </section>
+        <section id="location" data-theme-section="light" class="section_cta-locations visit-location">
+          <div class="padding-global padding-section-medium">
+            <div class="container">
+              <div class="visit-location__header">
+                <p class="visit-eyebrow" data-visit-text="findUs">Find us</p>
+                <h2 class="heading-medium" data-visit-text="locationTitle">Your table in the heart of Brussels</h2>
+                <p class="visit-location__lead" data-visit-text="locationIntro">Belgian fries, burgers and beers, near the Bourse and Grand-Place.</p>
+              </div>
+              <div class="visit-location__card">
+                <figure class="visit-location__photo">
+                  <img src="./images/optimized/restaurant-night-02-1440.webp"
+                    srcset="./images/optimized/restaurant-night-02-480.webp 480w, ./images/optimized/restaurant-night-02-960.webp 960w, ./images/optimized/restaurant-night-02-1440.webp 1440w"
+                    sizes="(max-width: 767px) 100vw, 45vw" width="1440" height="1440"
+                    loading="lazy" decoding="async" alt="The illuminated Fritzguard façade and terrace" data-visit-alt="facadeAlt">
+                  <figcaption data-visit-text="terrace">Heated terrace</figcaption>
+                </figure>
+                <div class="visit-location__details">
+                  <p class="visit-eyebrow">FRITZGUARD, BRUSSELS</p>
+                  <h3 data-visit-text="visitTitle">Come for the fries. Stay for the moment.</h3>
+                  <address class="visit-location__address">Rue Jules Van Praet 7<br><span data-visit-text="city">1000 Brussels</span> 🇧🇪</address>
+                  <div class="visit-location__actions">
+                    <a class="reservation-link" href="https://www.google.com/maps/reserve/v/dine/c/KUP-glquwqE" data-google-maps-reserve data-i18n="nav.order">Book a Table</a>
+                    <a class="reservation-link visit-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Fritzguard%2C%20Rue%20Jules%20Van%20Praet%207%2C%201000%20Bruxelles%2C%20Belgique" target="_blank" rel="noopener" data-visit-text="directions">Get directions</a>
+                  </div>
+                  <div class="visit-location__hours"><p class="text-size-regular max-width-35em" data-i18n="location.hours">
+                      Opening hours<br>Monday to Saturday: 12:00 to 23:00<br>Sunday: 12:00 to 22:00
+                    </p></div>
+                  <a class="visit-location__phone" href="tel:+3223310029">+32 2 331 00 29</a>
+                </div>
+              </div>
+              <div class="visit-location__map">
+                <p data-visit-text="showMap">View the map</p>
+                <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2519.0750244250135!2d4.346147476262515!3d50.8482949586391!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c3c3a00ecd3871%3A0xa606cfc787c690ce!2sFritzguard!5e0!3m2!1sen!2sam!4v1766596043303!5m2!1sen!2sam"
+                        title="Google Maps, Fritzguard" width="100%" height="320" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
         <section id="jobs" data-theme-section="light" class="section_sergio">
           <div class="padding-global padding-section-medium">
             <div class="container">
@@ -952,7 +999,7 @@
                         creating an environment where everyone can grow and thrive.
                       </p>
                       <p data-text-fade-reveal="" class="text-size-regular" data-i18n="jobs.paragraph2">
-                        At Fritzguard, we don't just serve frites—we serve an experience. Join us and be part of a team
+                        At Fritzguard, we don't just serve frites. We serve an experience. Join us and be part of a team
                         that's dedicated to perfecting every detail, from sourcing the finest Belgian 🇧🇪 ingredients
                         to
                         delivering exceptional service to our guests.
@@ -981,62 +1028,6 @@
             <div data-image-grow-side="" class="sergio_image-wrapper">
               <img src="./images/optimized/whole-loaded-fries-may18-full.webp" loading="lazy"
                 alt="Plat complet de frites garnies servi sur une table Fritzguard" class="sergio_image" srcset="./images/optimized/whole-loaded-fries-may18-480.webp 480w, ./images/optimized/whole-loaded-fries-may18-960.webp 960w, ./images/optimized/whole-loaded-fries-may18-full.webp 1440w" sizes="max(100vw, 75vh)" />
-            </div>
-          </div>
-        </section>
-        <section id="location" data-theme-section="light" data-wf--cta-locations_section--variant="base"
-          class="section_cta-locations">
-          <div class="padding-global padding-section-medium">
-            <div class="container">
-              <div class="cta-locations_wrapper">
-                <div class="grid-global is-cta-location" style="padding: 30px;">
-                  <div id="w-node-a53799bf-51d4-d3af-6a7f-90e47dfddbf6-22452e5a"
-                    class="cta-locations_image-wrapper is-5">
-                    <a href="#location" class="cta-locations_image-link w-inline-block"><img sizes="100vw" alt="Vue de l’intérieur du restaurant Fritzguard"
-                        src="./images/optimized/interior-aug28-01-full.webp" loading="lazy"
-                        class="cta-locations_image" srcset="./images/optimized/interior-aug28-01-480.webp 480w, ./images/optimized/interior-aug28-01-960.webp 960w, ./images/optimized/interior-aug28-01-1440.webp 1440w, ./images/optimized/interior-aug28-01-full.webp 2832w" /></a>
-                  </div>
-                  <div id="w-node-_6c9b039f-38e6-448d-98cc-c1a822452e65-22452e5a" style="margin-bottom: 30px;"
-                    class="cta-locations_image-wrapper is-2">
-                    <a href="#location" class="cta-locations_image-link w-inline-block"><img sizes="100vw" alt="Façade et enseigne Fritzguard éclairées le soir"
-                        src="./images/optimized/restaurant-night-02-full.webp" loading="lazy"
-                        class="cta-locations_image" srcset="./images/optimized/restaurant-night-02-480.webp 480w, ./images/optimized/restaurant-night-02-960.webp 960w, ./images/optimized/restaurant-night-02-1440.webp 1440w, ./images/optimized/restaurant-night-02-full.webp 2726w" /></a>
-                  </div>
-                  <div id="w-node-_6c9b039f-38e6-448d-98cc-c1a822452e73-22452e5a"
-                    class="cta-locations_image-wrapper is-2">
-                    <a href="#location" class="cta-locations_image-link w-inline-block"><img sizes="100vw"
-                        alt="Table du restaurant avec une bougie et un cocktail"
-                        src="./images/optimized/candle-table-sep20-full.webp" loading="lazy"
-                        class="cta-locations_image" srcset="./images/optimized/candle-table-sep20-480.webp 480w, ./images/optimized/candle-table-sep20-960.webp 960w, ./images/optimized/candle-table-sep20-1440.webp 1440w, ./images/optimized/candle-table-sep20-full.webp 2832w" /></a>
-                  </div>
-
-                </div>
-                <div class="grid-global">
-                  <div id="w-node-_6c9b039f-38e6-448d-98cc-c1a822452e69-22452e5a" class="section-header is-cta">
-                    <p data-text-fade-reveal="" class="heading-xsmall" data-i18n="footer.location" style="margin-top: 20px;">
-                      Location
-                    </p>
-                    <div class="section-heading">
-                      <h2 data-text-fade-reveal="" class="heading-medium" data-i18n="location.title">
-                        Brussels Belgium
-                      </h2>
-                    </div>
-                    <p data-text-fade-reveal="" class="text-size-regular max-width-35em" data-i18n="location.address">
-                      Rue Jules Van Praet 7, 1000 Bruxelles, Belgium 🇧🇪
-                    </p>
-                    <p class="text-size-regular max-width-35em" data-i18n="location.hours">
-                      Opening hours<br>Monday–Saturday: 12:00–23:00<br>Sunday: 12:00–22:00
-                    </p>
-                    <div style="width: 100%; height: 500px; border-radius: 12px; overflow: hidden; margin-top: 40px;">
-                      <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2519.0750244250135!2d4.346147476262515!3d50.8482949586391!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c3c3a00ecd3871%3A0xa606cfc787c690ce!2sFritzguard!5e0!3m2!1sen!2sam!4v1766596043303!5m2!1sen!2sam"
-                        width="500" height="400" style="border:0;" allowfullscreen="" loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"></iframe>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
             </div>
           </div>
         </section>
@@ -2241,6 +2232,8 @@
   </div>
 <script src="hero-media.js?v=f05087b19e1f" defer></script>
 <script src="festive-preview.js?v=e5ec0c38adc0" defer></script>
+<script src="visit-preview.js?v=4b57ba4d5599" defer></script>
 </body>
 
 </html>
+

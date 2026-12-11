@@ -5,7 +5,7 @@
 
 const translations = {
     en: {
-        "location.hours": "Opening hours<br>Monday–Saturday: 12:00–23:00<br>Sunday: 12:00–22:00",
+        "location.hours": "Opening hours<br>Monday to Saturday: 12:00 to 23:00<br>Sunday: 12:00 to 22:00",
         "footer.story": "Our story",
         "footer.location": "Location",
         "location.city": "Brussels",
@@ -35,8 +35,8 @@ const translations = {
         "nav.locations": "Locations",
         "nav.contact": "Collaboration",
         "nav.order": "Book a Table",
-        "booking.intro": "Loaded fries, burgers & Belgian beers — near the Bourse, Brussels.",
-        "booking.location": "Near the Bourse · Rue Jules Van Praet 7, Brussels",
+        "booking.intro": "Loaded fries, burgers and Belgian beers near the Bourse in Brussels.",
+        "booking.location": "Near the Bourse, Rue Jules Van Praet 7, Brussels",
         "booking.menu": "View the menu",
         "booking.navigation": "Explore Fritzguard",
         "booking.language": "Language",
@@ -73,7 +73,7 @@ const translations = {
         "jobs.heading": "Jobs",
         "jobs.title": "Join our Team",
         "jobs.paragraph1": "We're always looking for passionate individuals who share our commitment to excellence and quality. Whether you're a chef, kitchen staff, server, or part of our team, we believe in creating an environment where everyone can grow and thrive.",
-        "jobs.paragraph2": "At Fritzguard, we don't just serve frites—we serve an experience. Join us and be part of a team that's dedicated to perfecting every detail, from sourcing the finest Belgian 🇧🇪 ingredients to delivering exceptional service to our guests.",
+        "jobs.paragraph2": "At Fritzguard, we don't just serve frites. We serve an experience. Join us and be part of a team that's dedicated to perfecting every detail, from sourcing the finest Belgian 🇧🇪 ingredients to delivering exceptional service to our guests.",
         "jobs.interested": "Interested in joining our team?",
         "jobs.contact": "We'd love to hear from you! Feel free to reach out to us at",
         "jobs.phone": "+32 2 331 00 29",
@@ -108,7 +108,7 @@ const translations = {
     },
 
     nl: {
-        "location.hours": "Openingstijden<br>Maandag–zaterdag: 12:00–23:00<br>Zondag: 12:00–22:00",
+        "location.hours": "Openingstijden<br>Maandag tot zaterdag: 12:00 tot 23:00<br>Zondag: 12:00 tot 22:00",
         "footer.story": "Ons verhaal",
         "footer.location": "Locatie",
         "location.city": "Brussel",
@@ -138,8 +138,8 @@ const translations = {
         "nav.locations": "Locaties",
         "nav.contact": "Samenwerking",
         "nav.order": "Reserveer een tafel",
-        "booking.intro": "Loaded fries, burgers & Belgische bieren — bij de Beurs in Brussel.",
-        "booking.location": "Bij de Beurs · Jules Van Praetstraat 7, Brussel",
+        "booking.intro": "Loaded fries, burgers en Belgische bieren bij de Beurs in Brussel.",
+        "booking.location": "Bij de Beurs, Jules Van Praetstraat 7, Brussel",
         "booking.menu": "Bekijk het menu",
         "booking.navigation": "Ontdek Fritzguard",
         "booking.language": "Taal",
@@ -177,7 +177,7 @@ const translations = {
         "jobs.heading": "Vacatures",
         "jobs.title": "Sluit Je Bij Ons Team Aan",
         "jobs.paragraph1": "We zoeken altijd naar gepassioneerde personen die ons engagement voor excellentie en kwaliteit delen. Of je nu chef bent, keukenmedewerker, server of onderdeel van ons team, we geloven in het creëren van een omgeving waarin iedereen kan groeien en floreren.",
-        "jobs.paragraph2": "Bij Fritzguard serveren we niet zomaar frites—we serveren een ervaring. Sluit je bij ons aan en maak deel uit van een team dat zich inzet voor het perfectioneren van elk detail, van het zoeken van de fijnste Belgische 🇧🇪 ingrediënten tot het leveren van uitzonderlijke service aan onze gasten.",
+        "jobs.paragraph2": "Bij Fritzguard serveren we niet zomaar frites. We serveren een ervaring. Sluit je bij ons aan en maak deel uit van een team dat zich inzet voor het perfectioneren van elk detail, van het zoeken van de fijnste Belgische 🇧🇪 ingrediënten tot het leveren van uitzonderlijke service aan onze gasten.",
         "jobs.interested": "Geïnteresseerd in het joinen van ons team?",
         "jobs.contact": "We horen graag van je! Voel je vrij om ons te bereiken op",
         "jobs.phone": "+32 2 331 00 29",
@@ -212,7 +212,7 @@ const translations = {
     },
 
     fr: {
-        "location.hours": "Horaires<br>Lundi–samedi : 12h–23h<br>Dimanche : 12h–22h",
+        "location.hours": "Horaires<br>Du lundi au samedi : de 12h à 23h<br>Dimanche : de 12h à 22h",
         "footer.story": "Notre histoire",
         "footer.location": "Emplacement",
         "location.city": "Bruxelles",
@@ -242,8 +242,8 @@ const translations = {
         "nav.locations": "Emplacement",
         "nav.contact": "Collaboration",
         "nav.order": "Réserver une table",
-        "booking.intro": "Frites garnies, burgers et bières belges — près de la Bourse à Bruxelles.",
-        "booking.location": "Près de la Bourse · Rue Jules Van Praet 7, Bruxelles",
+        "booking.intro": "Frites garnies, burgers et bières belges près de la Bourse à Bruxelles.",
+        "booking.location": "Près de la Bourse, Rue Jules Van Praet 7, Bruxelles",
         "booking.menu": "Voir le menu",
         "booking.navigation": "Découvrir Fritzguard",
         "booking.language": "Langue",
@@ -280,7 +280,7 @@ const translations = {
         "jobs.heading": "Emplois",
         "jobs.title": "Rejoignez Notre Équipe",
         "jobs.paragraph1": "Nous recherchons toujours des individus passionnés qui partagent notre engagement envers l'excellence et la qualité. Que vous soyez chef, personnel de cuisine, serveur ou membre de notre équipe, nous croyons en la création d'un environnement où chacun peut s'épanouir.",
-        "jobs.paragraph2": "Chez Fritzguard, nous ne servons pas que des frites—nous servons une expérience. Rejoignez-nous et faites partie d'une équipe dévouée à perfectionner chaque détail, de l'approvisionnement des plus beaux ingrédients belges 🇧🇪 à la prestation d'un service exceptionnel à nos clients.",
+        "jobs.paragraph2": "Chez Fritzguard, nous ne servons pas que des frites. Nous servons une expérience. Rejoignez-nous et faites partie d'une équipe dévouée à perfectionner chaque détail, de l'approvisionnement des plus beaux ingrédients belges 🇧🇪 à la prestation d'un service exceptionnel à nos clients.",
         "jobs.interested": "Envie de rejoindre notre équipe ?",
         "jobs.contact": "Nous aimerions avoir de vos nouvelles ! N'hésitez pas à nous contacter au",
         "jobs.phone": "+32 2 331 00 29",
@@ -605,3 +605,4 @@ function updateGoogleMapsLinks() {
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = { TranslationManager, translations };
 }
+
