@@ -102,8 +102,10 @@
     if (!permitted()) return;
     // Zenchef documents bookingId on this callback. It is never sent or persisted.
     var key = bookingKey(event);
-    if (key !== null && completedBookings.has(key)) return;
-    if (track('reservation_confirmed', 'zenchef') && key !== null) completedBookings.add(key);
+    // A documented completion carries bookingId. Ignore incomplete signals rather
+    // than count unidentifiable, undeduplicated confirmations.
+    if (key === null || completedBookings.has(key)) return;
+    if (track('reservation_confirmed', 'zenchef')) completedBookings.add(key);
   });
   window.addEventListener('fritzguard-reservation-click', function (event) {
     var provider = event && event.detail && event.detail.provider;

@@ -79,7 +79,9 @@
     syncLanguage();
     var api = widget();
     var frame = validatedFrame();
-    if (!frame || frame.url.searchParams.get('lang') !== language() ||
+    // Keep an already initialized form, including its inputs and SDK language selector.
+    // A site-language change must not redirect an otherwise ready booking off-site.
+    if (!frame ||
         readyWindow !== frame.element.contentWindow || readyHref !== frame.url.href ||
         !api || typeof api.open !== 'function') return;
     try {
