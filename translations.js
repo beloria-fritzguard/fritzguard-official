@@ -436,21 +436,20 @@ class TranslationManager {
      * Initialize translation manager from localStorage or browser language
      */
     initialize() {
-        // Check localStorage for saved language
+        // Real French URLs always render French. Keep the existing Dutch preference
+        // on English URLs; stored/browser French must not overwrite those URLs.
         const savedLanguage = localStorage.getItem('fritzguard_language');
-
-        if (savedLanguage && this.translations[savedLanguage]) {
+        const pageLanguage = document.documentElement.getAttribute('data-page-language');
+        if (pageLanguage === 'fr') {
+            this.currentLanguage = 'fr';
+        } else if (pageLanguage === 'en') {
+            this.currentLanguage = savedLanguage === 'nl' ||
+                (!savedLanguage && navigator.language.substring(0, 2) === 'nl') ? 'nl' : 'en';
+        } else if (savedLanguage && this.translations[savedLanguage]) {
             this.currentLanguage = savedLanguage;
-            console.log('Translation: Loaded saved language from localStorage:', savedLanguage);
         } else {
-            // Try to use browser language
             const browserLang = navigator.language.substring(0, 2);
-            if (this.translations[browserLang]) {
-                this.currentLanguage = browserLang;
-                console.log('Translation: Detected browser language:', browserLang);
-            } else {
-                console.log('Translation: Browser language not supported, using default: en');
-            }
+            if (this.translations[browserLang]) this.currentLanguage = browserLang;
         }
 
         // Update page translations
@@ -505,6 +504,18 @@ if (document.readyState === 'loading') {
  * Setup language switcher UI
  * Connects the existing language switcher buttons to the translation system
  */
+/** Navigate to the corresponding real page; Dutch retains its existing dictionary. */
+function navigateLanguage(language) {
+    const frenchPage = document.documentElement.getAttribute('data-page-language') === 'fr';
+    if (language === 'nl' && !frenchPage) return false;
+    if (language !== 'en' && language !== 'fr' && language !== 'nl') return false;
+    localStorage.setItem('fritzguard_language', language);
+    const menuPage = /\/menu\.html$/.test(window.location.pathname);
+    const target = language === 'fr' ? (menuPage ? '/fr/menu.html' : '/fr/') : (menuPage ? '/menu.html' : '/');
+    window.location.assign(target + window.location.hash);
+    return true;
+}
+
 function setupLanguageSwitcher() {
     // Both controls use the same dictionary, saved locale and in-place updates.
     const floatingSelector = document.getElementById('floating-language');
@@ -513,7 +524,7 @@ function setupLanguageSwitcher() {
         const labels = { en: 'Language', fr: 'Langue', nl: 'Taal' };
         floatingSelector.setAttribute('aria-label', labels[floatingSelector.value]);
         floatingSelector.addEventListener('change', function () {
-            window.i18n.setLanguage(this.value);
+            if (!navigateLanguage(this.value)) window.i18n.setLanguage(this.value);
         });
     }
     const langSwitchers = document.querySelectorAll('.lang-switcher_wrapper [data-lang]');
@@ -531,8 +542,13 @@ function setupLanguageSwitcher() {
     // Then attach click listeners
     langSwitchers.forEach((langButton) => {
         langButton.addEventListener('click', function (e) {
-            e.preventDefault();
             const selectedLang = this.getAttribute('data-lang');
+            if (selectedLang === 'en' || selectedLang === 'fr') {
+                localStorage.setItem('fritzguard_language', selectedLang);
+                return; // Real language links also work without JavaScript.
+            }
+            e.preventDefault();
+            if (navigateLanguage(selectedLang)) return;
             console.log('Language button clicked:', selectedLang);
             window.i18n.setLanguage(selectedLang);
             updateActiveLangButton();

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page-language="en">
 <head>
 <meta charset="UTF-8">
 <script data-cookieconsent="ignore">
@@ -21,6 +21,9 @@
 <title>Menu | Fritzguard Brussels — Fries, Burgers &amp; Belgian Beer</title>
 <meta name="description" content="Explore the Fritzguard menu: loaded fries, burgers, Belgian beers and more. Find us near the Bourse in Brussels and book your table.">
 <link rel="canonical" href="https://www.fritzguard-be.com/menu.html">
+<link rel="alternate" hreflang="en" href="https://www.fritzguard-be.com/menu.html">
+<link rel="alternate" hreflang="fr" href="https://www.fritzguard-be.com/fr/menu.html">
+<link rel="alternate" hreflang="x-default" href="https://www.fritzguard-be.com/menu.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fritzguard Brussels">
 <meta property="og:title" content="Menu | Fritzguard Brussels — Fries, Burgers &amp; Belgian Beer">
@@ -32,7 +35,7 @@
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="booking-improvements.css">
-<script src="translations.js?v=b0d8e0765fe2" defer></script>
+<script src="translations.js?v=d4cf9065aaa0" defer></script>
 <style>
   /* ---- Menu-page-specific styles (self-contained, won't affect the rest of the site) ---- */
   .menu-page {
@@ -134,6 +137,11 @@
     .menu-page .dish-name { font-size: 1rem; }
     .menu-page h2.category-title { font-size: 1.6rem; }
   }
+
+  /* Keep the added language links legible against the existing green header. */
+  .menu-language-links a { color: #fff7e5; text-decoration: none; text-underline-offset: .2em; }
+  .menu-language-links a.active { color: #fcdd94; font-weight: 600; text-decoration: underline; }
+  .menu-language-links a:hover, .menu-language-links a:focus-visible { text-decoration: underline; }
 </style>
   <script src="fritzguard-booking.js?v=2cb08716d886" data-cookieconsent="ignore" defer></script>
   <script src="fritzguard-analytics.js?v=6c75e4394c15" data-cookieconsent="ignore" defer></script>
@@ -169,6 +177,10 @@
         <option value="nl" lang="nl">NL</option>
       </select>
     </label>
+    <nav class="menu-language-links lang-switcher_wrapper" aria-label="Languages" style="display:flex;gap:.65rem;align-items:center;font:inherit">
+      <a data-lang="en" href="/menu.html" hreflang="en" class="active">EN</a>
+      <a data-lang="fr" href="/fr/menu.html" hreflang="fr">FR</a>
+    </nav>
   </div>
 </header>
 
