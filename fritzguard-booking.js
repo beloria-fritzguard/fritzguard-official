@@ -29,6 +29,8 @@
     config.setAttribute('data-lang', language());
   }
   function installWidget() {
+    // On phones, use Zenchef's full-page responsive flow instead of the SDK iframe.
+    if (window.matchMedia('(max-width: 767px)').matches) return;
     config = document.querySelector('.zc-widget-config');
     if (!config) {
       config = document.createElement('div');
@@ -76,6 +78,17 @@
     try { url = new URL(link.href, window.location.href); } catch (e) { return; }
     if ((url.hostname !== 'www.google.com' && url.hostname !== 'google.com') ||
         url.pathname !== '/maps/reserve/v/dine/c/KUP-glquwqE') return;
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      event.preventDefault();
+      var mobileUrl = new URL('/results', origin);
+      mobileUrl.searchParams.set('rid', restaurant);
+      mobileUrl.searchParams.set('lang', language());
+      window.dispatchEvent(new CustomEvent('fritzguard-reservation-click', {
+        detail: { provider: 'zenchef' }
+      }));
+      window.location.assign(mobileUrl.href);
+      return;
+    }
     syncLanguage();
     var api = widget();
     var frame = validatedFrame();
@@ -101,3 +114,4 @@
     document.addEventListener('DOMContentLoaded', installWidget, { once: true });
   }
 })();
+
